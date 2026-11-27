@@ -20,12 +20,13 @@
 <body>
 <div class="wrap">
 <header class="site">
-  <p class="kicker">Digivasconnect PTY · South Africa</p>
+  <p class="kicker">Digivas Connect · My friend's counter in your pocket</p>
   <h1>AI systems, Kotlin/Android, and tooling that survives the platform.</h1>
   <p class="lede">I build agent memory, security boundaries and reproducible Android builds — mostly from an ARM64 phone instead of a laptop. Everything here is measured, and the limits are written down next to the results.</p>
 </header>
 <nav class="site">
   <a href="#work">Work</a>
+  <a href="#community">Community</a>
   <a href="#writing">Writing</a>
   <a href="#about">About</a>
   <a href="https://github.com/digivasserver-ai">GitHub</a>
@@ -33,7 +34,13 @@
 </nav>
 <main>
 
-<h2 id="work">Selected work</h2>
+<h2 id="work">Current work</h2>
+
+<div class="card">
+  <h3><a href="https://github.com/digivasserver-ai/digivas-connect">Digivas Connect</a></h3>
+  <p>CloudStream fork rebranded as a terminal-dark streaming app for Android — Dracula signal palette, connect-glyph play-caret, package <code>com.digivas.connect</code>, app label "Digivas Connect" across all locales. Built on ARM64 via Gradle (AGP 9.1.1, compileSdk 36). GPL-3.0.</p>
+  <p class="meta"><span class="tag">android</span><span class="tag">kotlin</span><span class="tag">gradle</span>GPL-3.0</p>
+</div>
 
 <div class="card">
   <h3><a href="https://github.com/digivasserver-ai/durable-sh">durable-sh</a></h3>
@@ -57,6 +64,33 @@
   <h3><a href="https://github.com/digivasserver-ai/ci-repro">ci-repro</a></h3>
   <p>Gradle CI reference: build, artifact, release, dependency-submission and CodeQL workflows with REUSE-compliant license headers — used to reproduce Android builds off-device.</p>
   <p class="meta"><span class="tag">gradle</span><span class="tag">ci</span><span class="tag">codeql</span>Apache-2.0</p>
+</div>
+
+<h2 id="community">Community contributions</h2>
+<p>Work contributed back to third-party projects, plus the default community-health files applied across this account's repositories.</p>
+
+<div class="card">
+  <h3>aShellYou — aarch64 proot build + environment patches</h3>
+  <p>Proven build of aShellYou (GPL-3.0 ADB client) on this phone's ARM64 proot: <code>:app:assembleGithubDebug</code> succeeded, 140 MB APK, V2 signed. Includes five reusable environment patches (foojay daemon toolchain, gradlew exec bit, scrcpy submodule, aarch64 aidl shim, heap reduction) documented as a transferable runbook.</p>
+  <p class="meta"><span class="tag">android</span><span class="tag">proot</span><span class="tag">aarch64</span>GPL-3.0</p>
+  <p class="meta">Build artifact referenced by SHA-256 (<code>8dd305bf…ad42a9</code>), not committed.</p>
+</div>
+
+<div class="card">
+  <h3>Upstream issue drafts (pending write authorisation)</h3>
+  <p>Three evidence-backed contributions queued, blocked only by a fine-grained PAT that lacks write access to the target repos:</p>
+  <ul>
+    <li><code>termux/proot-distro#567</code> — CPU-frequency measurement showing Android 16/17 clusters pinned below the kernel ceiling, with two proot measurement traps.</li>
+    <li><code>nohajc/termux-adb#43</code> — why <code>termux-adb</code>/<code>termux-usb</code> cannot see USB from inside a proot, and how a real handset can appear as <code>emulator-5554</code>.</li>
+    <li><code>jackpal/gateway#52</code> — why <code>DiscoverGateway()</code> and its netlink fallback fail inside an Android proot, plus an Android-specific default-routing reason.</li>
+  </ul>
+  <p class="meta"><span class="tag">termux</span><span class="tag">android</span><span class="tag">github</span>drafts queued</p>
+</div>
+
+<div class="card">
+  <h3>Default community health files</h3>
+  <p><code>.github</code> repository carrying CODE_OF_CONDUCT, CONTRIBUTING, PULL_REQUEST_TEMPLATE, SECURITY and issue/PR templates — applied as defaults across this account's repositories so every project opens with the same health baseline.</p>
+  <p class="meta"><span class="tag">github</span><span class="tag">community</span><span class="tag">health</span></p>
 </div>
 
 <h2 id="writing">Writing</h2>
