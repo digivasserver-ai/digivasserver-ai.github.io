@@ -71,18 +71,19 @@
 
 <div class="card">
   <h3>aShellYou — aarch64 proot build + environment patches</h3>
-  <p>Proven build of aShellYou (GPL-3.0 ADB client) on this phone's ARM64 proot: <code>:app:assembleGithubDebug</code> succeeded, 140 MB APK, V2 signed. Includes five reusable environment patches (foojay daemon toolchain, gradlew exec bit, scrcpy submodule, aarch64 aidl shim, heap reduction) documented as a transferable runbook.</p>
+  <p>Proven build of aShellYou (GPL-3.0 ADB client) on this phone's ARM64 proot: <code>:app:assembleGithubDebug</code> succeeded, 140 MB APK, V2 signed (<code>CN=Android Debug</code>). Package <code>in.hridayan.ashell.debug</code>, v8.0.0-beta01.</p>
+  <p>Five reusable environment patches documented as a transferable runbook (<code>wiki/ASHELLYOU-PROOT-BUILD.md</code>): foojay daemon-toolchain override, gradlew exec bit, scrcpy submodule init, aarch64 aidl shim (AGP 9.5.1 has no aidl override), and JVM heap reduction for 6 GiB devices.</p>
   <p class="meta"><span class="tag">android</span><span class="tag">proot</span><span class="tag">aarch64</span>GPL-3.0</p>
-  <p class="meta">Build artifact referenced by SHA-256 (<code>8dd305bf…ad42a9</code>), not committed.</p>
+  <p class="meta">APK referenced by SHA-256 (<code>8dd305bf…ad42a9</code>), not committed.</p>
 </div>
 
 <div class="card">
   <h3>Upstream issue drafts (pending write authorisation)</h3>
-  <p>Three evidence-backed contributions queued, blocked only by a fine-grained PAT that lacks write access to the target repos:</p>
+  <p>Three evidence-backed contributions queued, blocked only by a fine-grained PAT that lacks Issues write access to the target repos. Ready to post once write access is added:</p>
   <ul>
-    <li><code>termux/proot-distro#567</code> — CPU-frequency measurement showing Android 16/17 clusters pinned below the kernel ceiling, with two proot measurement traps.</li>
-    <li><code>nohajc/termux-adb#43</code> — why <code>termux-adb</code>/<code>termux-usb</code> cannot see USB from inside a proot, and how a real handset can appear as <code>emulator-5554</code>.</li>
-    <li><code>jackpal/gateway#52</code> — why <code>DiscoverGateway()</code> and its netlink fallback fail inside an Android proot, plus an Android-specific default-routing reason.</li>
+    <li><code>termux/proot-distro#567</code> — CPU-frequency measurement: all three Samsung clusters pinned to 1.536 GHz vs kernel-advertised 1.96 / 2.59 / 2.90 GHz, plus two in-proot measurement traps (<code>/proc/vmstat</code> static fake; <code>/proc/net/*</code> denied).</li>
+    <li><code>nohajc/termux-adb#43</code> — proot cannot reach USB at all (<code>/dev/bus/usb</code> denied even as uid 0; <code>termux-usb</code> → <code>Operation not permitted</code>), and a physical handset can appear as <code>emulator-5554</code> — verify with <code>getprop ro.product.device</code>.</li>
+    <li><code>jackpal/gateway#52</code> — negative result with controls: <code>/proc/net/route</code> denied, netlink replies dropped (proved via a bogus message type the kernel must answer), and Android's default route lives in table 1055 not <code>main</code>.</li>
   </ul>
   <p class="meta"><span class="tag">termux</span><span class="tag">android</span><span class="tag">github</span>drafts queued</p>
 </div>
