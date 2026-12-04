@@ -37,8 +37,8 @@
 <h2 id="work">Current work</h2>
 
 <div class="card">
-  <h3><a href="https://github.com/digivasserver-ai/digivas-connect">Digivas Connect</a></h3>
-  <p>CloudStream fork rebranded as a terminal-dark streaming app for Android — Dracula signal palette, connect-glyph play-caret, package <code>com.digivas.connect</code>, app label "Digivas Connect" across all locales. Built on ARM64 via Gradle (AGP 9.1.1, compileSdk 36). GPL-3.0.</p>
+  <h3>Digivas Connect <span class="tag">source not yet public</span></h3>
+  <p>Terminal-dark Android streaming app — a GPL-3.0 CloudStream fork rebranded end to end: Dracula signal palette, connect-glyph play-caret, package <code>com.digivas.connect</code>, app label "Digivas Connect" across all locales. Built on ARM64 via Gradle (AGP 9.1.1, compileSdk 37).</p>
   <p class="meta"><span class="tag">android</span><span class="tag">kotlin</span><span class="tag">gradle</span>GPL-3.0</p>
 </div>
 
@@ -78,10 +78,10 @@
 </div>
 
 <div class="card">
-  <h3>Upstream issue drafts (pending write authorisation)</h3>
-  <p>Three evidence-backed contributions queued, blocked only by a fine-grained PAT that lacks Issues write access to the target repos. Ready to post once write access is added:</p>
+  <h3>Upstream contributions (in progress)</h3>
+  <p>Evidence-backed patches queued for the Termux, proot and Android projects this lab depends on. Two gates before anything is sent: it must help the project, and upstream must not already have it. Delivery is fork → branch → push to our fork → pull request, which needs write only on the fork:</p>
   <ul>
-    <li><code>termux/proot-distro#567</code> — CPU-frequency measurement: all three Samsung clusters pinned to 1.536 GHz vs kernel-advertised 1.96 / 2.59 / 2.90 GHz, plus two in-proot measurement traps (<code>/proc/vmstat</code> static fake; <code>/proc/net/*</code> denied).</li>
+    <li><code>termux/proot-distro</code> — two in-proot measurement traps (<code>/proc/vmstat</code> is a static fake; <code>/proc/net/*</code> is denied) plus the finding that Samsung's CPU ceiling moves: measured at 1.44, 1.537 and 1.632/1.728 GHz within hours, and later absent. A recorded cap is a timestamped sample, so the patch teaches the measurement rather than shipping a number that expires.</li>
     <li><code>nohajc/termux-adb#43</code> — proot cannot reach USB at all (<code>/dev/bus/usb</code> denied even as uid 0; <code>termux-usb</code> → <code>Operation not permitted</code>), and a physical handset can appear as <code>emulator-5554</code> — verify with <code>getprop ro.product.device</code>.</li>
     <li><code>jackpal/gateway#52</code> — negative result with controls: <code>/proc/net/route</code> denied, netlink replies dropped (proved via a bogus message type the kernel must answer), and Android's default route lives in table 1055 not <code>main</code>.</li>
   </ul>
@@ -116,7 +116,7 @@
 
 <h2 id="about">About</h2>
 <p>I work on practical tools for AI-assisted development and Android: durable agent memory, clear security boundaries, reproducible builds, and small fixes backed by tests. I separate working prototypes from shipped features, and I mark what I have not verified.</p>
-<p>My daily test environment is Android 16 on an aarch64 openSUSE Tumbleweed proot terminal with ADB and Shizuku — which exposes platform assumptions that desktop-only builds miss.</p>
+<p>My daily test environment is Android 17 (SDK 37) on an aarch64 openSUSE Tumbleweed proot terminal with ADB and Shizuku — which exposes platform assumptions that desktop-only builds miss.</p>
 
 <h2>Elsewhere</h2>
 <ul>
