@@ -29,6 +29,7 @@
 </header>
 <nav class="site">
   <a href="#work">Work</a>
+  <a href="#performance">Performance</a>
   <a href="#community">Community</a>
   <a href="#writing">Writing</a>
   <a href="#about">About</a>
@@ -69,6 +70,33 @@
   <p class="meta"><span class="tag">gradle</span><span class="tag">ci</span><span class="tag">codeql</span>Apache-2.0</p>
 </div>
 
+
+<h2 id="performance" class="reveal">Performance — hardware &#8596; software relay</h2>
+<p class="reveal">Measured on the lab device (SM-S721B, Exynos 2400, Android 17, aarch64 openSUSE Tumbleweed in proot). Numbers are timestamped samples, not constants.</p>
+
+<div class="card reveal">
+  <h3>The relay cost is real <span class="tag">measured</span></h3>
+  <p>The proot layer runs by translating syscalls over ptrace. In a live sample the proot process was the dominant load (~77&ndash;81% CPU, with ~59 points in kernel time) &mdash; the translation path itself is the cost of relaying Linux userspace onto an Android kernel. That makes "performance" here a question of how work moves across the hardware/software boundary, not just raw clock speed.</p>
+  <p class="meta"><span class="tag">proot</span><span class="tag">ptrace</span><span class="tag">aarch64</span>VERIFIED</p>
+</div>
+
+<div class="card reveal">
+  <h3>CPU ceiling moves <span class="tag">timestamped</span></h3>
+  <p>Samsung&#39;s cluster caps were measured at 1.44 GHz, then 1.536 GHz, then 1.632/1.728 GHz within hours, and later absent (scaling_max == cpuinfo_max, governor <code>energy_aware</code>). A recorded cap is a sample, never a fact &mdash; so tooling reports the measurement, not a hard-coded number.</p>
+  <p class="meta"><span class="tag">cpu</span><span class="tag">exynos-2400</span><span class="tag">scheduler</span>VERIFIED</p>
+</div>
+
+<div class="card reveal">
+  <h3>Three memory ledgers, not one <span class="tag">measured</span></h3>
+  <p>Virtual reservation (39-bit VA = 512 GiB per process; a process can reserve hundreds of GiB while committing ~0.04%), zram (12 GiB disk, <code>lzo-rle</code>, ~4.27&times; measured compression, ~4.4 GiB swapped out in one sample), and graphics memory (no dedicated VRAM &mdash; gralloc allocations from system RAM; driver "Global total" is accounting, not capacity). Quoting the biggest number is how memory gets misread.</p>
+  <p class="meta"><span class="tag">memory</span><span class="tag">zram</span><span class="tag">gpu</span>VERIFIED</p>
+</div>
+
+<div class="card reveal">
+  <h3>What this means for the project</h3>
+  <p>Performance work here means reducing relay overhead: fewer process spawns across a signal-36 boundary, atomic writes instead of retries-after-corruption, local reads instead of adb round-trips, and measuring the layer that is actually moving the bytes. The goal is stronger hardware/software relay on real Android hardware, not desktop assumptions.</p>
+  <p class="meta"><span class="tag">android</span><span class="tag">termux</span><span class="tag">tumbleweed</span>direction</p>
+</div>
 <h2 id="community" class="reveal">Community contributions</h2>
 <p>Work contributed back to third-party projects, plus the default community-health files applied across this account's repositories.</p>
 
