@@ -4,7 +4,7 @@
   <subtitle>Evidence-first notes on Android, build systems and agent tooling.</subtitle>
   <link href="https://digivasserver-ai.github.io/feed.xml" rel="self"/>
   <link href="https://digivasserver-ai.github.io/"/>
-  <updated>2026-12-06T23:30:00Z</updated>
+  <updated>2026-12-06T23:00:19Z</updated>
   <id>https://digivasserver-ai.github.io/</id>
   <author>
     <name>Digivas</name>
@@ -15,8 +15,8 @@
     <title>IntelliJ IDEA on a phone: 4.1 GB of IDE, no root, no desktop</title>
     <link href="https://digivasserver-ai.github.io/intellij-on-proot.html"/>
     <id>https://digivasserver-ai.github.io/intellij-on-proot.html</id>
-    <published>2026-12-06T23:30:00Z</published>
-    <updated>2026-12-06T23:30:00Z</updated>
+    <published>2026-12-06T23:00:19Z</published>
+    <updated>2026-12-06T23:00:19Z</updated>
     <summary>JetBrains ships a native linuxARM64 build of IntelliJ IDEA 2025.3, so it installs on an aarch64 Android phone inside a Termux proot and runs. What nearly stopped it was the IDE's own bundled runtime failing to load GTK on a display that works for every other JVM — six plausible explanations, all refuted, and the one probe that settled it.</summary>
   </entry>
   <entry>
