@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IntelliJ IDEA on a phone: 4.1 GB of IDE, no root, no desktop — Digivas</title>
+<meta name="description" content="Running IntelliJ IDEA 2025.3 on an aarch64 Android phone inside a Termux proot. The bundled JetBrains Runtime cannot load GTK there; six plausible explanations were wrong before the real one.">
+<link rel="canonical" href="https://digivasserver-ai.github.io/intellij-on-proot.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Digivas">
+<meta property="og:title" content="IntelliJ IDEA on a phone: 4.1 GB of IDE, no root, no desktop">
+<meta property="og:description" content="A native linuxARM64 IDE in a Termux proot, served over VNC. The GTK failure that nearly stopped it, the six refuted hypotheses, and the workaround's hidden cost.">
+<meta property="og:url" content="https://digivasserver-ai.github.io/intellij-on-proot.html">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:author" content="Digivas">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@DIGIvasCoNNeCt">
+<meta name="theme-color" content="#1e1e2e">
+<link rel="alternate" type="application/atom+xml" title="Digivas — writing" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <p class="kicker">Android · tooling</p>
+  <h1>IntelliJ IDEA on a phone: 4.1 GB of IDE, no root, no desktop</h1>
+  <p class="lede">JetBrains ships a native <code>linuxARM64</code> build, so the IDE installs on an aarch64 phone and runs. What nearly stopped it was the IDE's own bundled runtime failing to load GTK — and six perfectly reasonable explanations that were all wrong.</p>
+</header>
+<nav class="site">
+  <a href="index.html">← Home</a>
+  <a href="https://github.com/digivasserver-ai/intellij-on-proot">intellij-on-proot</a>
+  <a href="mailto:digivas.server@gmail.com">Email</a>
+</nav>
+<main>
+
+<h2>What actually runs</h2>
+<p>Verified on 2026-12-05, not assembled from a how-to:</p>
+<table>
+<tr><th>Layer</th><th>What it is</th></tr>
+<tr><td>Device</td><td>Samsung SM-S721B (Exynos 2400), Android 17 / SDK 37, 7.2 GB RAM</td></tr>
+<tr><td>Container</td><td>Termux + <code>proot-distro</code> openSUSE Tumbleweed aarch64, glibc 2.44 — no root, no desktop</td></tr>
+<tr><td>IDE</td><td>IntelliJ IDEA 2025.3 <code>IU-253.28294.334</code> (free tier), <code>linuxARM64</code></td></tr>
+<tr><td>Display</td><td>TigerVNC <code>Xvnc :99</code> at 1280×900, VNC on <code>127.0.0.1:5900</code></td></tr>
+</table>
+<p>The proot shares the phone's loopback, so <code>127.0.0.1:5900</code> is reachable from any VNC app on the device itself. Nothing is forwarded, nothing is exposed to the network. From a computer, one SSH tunnel does the same job.</p>
+
+<h2>The failure</h2>
+<p>The installer completes, the launcher starts, and then the process dies before the welcome window:</p>
+<pre><code>**Start Failed**
+Internal error
+java.lang.InternalError: Unable to load native GTK libraries
+    at java.desktop/com.sun.java.swing.plaf.gtk.GTKLookAndFeel.initialize(GTKLookAndFeel.java:1434)</code></pre>
+<p>This is the bundled JetBrains Runtime (JBR 21) failing to initialise the GTK look-and-feel inside this proot. The same GTK, on the same display, works with OpenJDK 17 and 21 — so the IDE is fine and the container is fine. Run it on a normal <strong>OpenJDK 21</strong> and it starts.</p>
+
+<h2>Six hypotheses, all wrong</h2>
+<p>Each of these is plausible and each was cheap to test. The order matters: the cheap tests are what stopped me from rebuilding the container for no reason.</p>
+<table>
+<tr><th>Hypothesis</th><th>Result</th></tr>
+<tr><td>GTK missing or broken</td><td>refuted — a C probe <code>dlopen</code>s <code>libgtk-3.so.0</code>, <code>gtk_init_check()</code> → 1</td></tr>
+<tr><td>Missing GTK2</td><td>irrelevant — <code>-Djdk.gtk.version=2</code> fails identically</td></tr>
+<tr><td>Bad X display</td><td>refuted — system JDK 17 and 21 load GTK on the same <code>:99</code></td></tr>
+<tr><td>JNI symbols absent</td><td>refuted — <code>libawt_xawt.so</code> exports the 20 <code>GTKEngine</code> entry points</td></tr>
+<tr><td><code>dlopen</code> never reaches GTK</td><td>refuted — <code>LD_DEBUG=files</code> shows the link map and ELF init</td></tr>
+<tr><td>Fixable by preloading GTK</td><td>refuted — <code>LD_PRELOAD=/lib64/libgtk-3.so.0</code> changes nothing</td></tr>
+</table>
+
+<h2>The probe that settled it</h2>
+<p>The cheapest diagnostic is <code>-Djdk.gtk.verbose=true</code>. Three JVMs, one display, one Swing program:</p>
+<pre><code>=== /root/idea/jbr ===
+  java.version=21.0.8
+  java.vm.vendor=JetBrains s.r.o.
+  Looking for GTK3 library...
+  Failed to load GTK library.
+  RESULT: GTK_LAF_FAIL
+
+=== /usr/lib64/jvm/java-21-openjdk-21 ===
+  java.version=21.0.13.1
+  java.vm.vendor=Oracle Corporation
+  Looking for GTK3 library...
+  GTK3 library loaded.
+  RESULT: GTK_LAF_OK</code></pre>
+<p>That is the whole finding: identical native GTK, identical display, opposite result, and the only variable is the runtime. The reproducer ships in the repo as <code>scripts/gtk-laf-check/</code> so the claim can be re-run rather than believed.</p>
+
+<h2>The workaround, and its price</h2>
+<p>The launcher simply never uses the bundled runtime: <code>bin/idea</code> selects a system OpenJDK 21 and sets <code>IDEA_JDK</code> for you. The IDE starts, renders, builds, debugs and runs a terminal.</p>
+<p>The price is worth stating plainly: <strong>JCEF stays disabled</strong>. JCEF is the embedded Chromium that powers Markdown preview and other web views, and its natives ship with the bundled runtime. On a system JDK you lose the embedded browser, not the editor. If you would rather have the browser than the GTK look-and-feel, run on JBR — on a machine where its GTK initialisation works.</p>
+
+<h2>Getting the pixels onto the glass</h2>
+<p>Two routes, both loopback-only:</p>
+<ul>
+<li><strong>VNC</strong> — any viewer app on the phone, or an SSH tunnel from a computer. Verified from the Android shell: <code>nc 127.0.0.1 5900</code> → <code>RFB 003.008</code>.</li>
+<li><strong>Browser</strong> — <code>bin/idea-web</code> serves the display through noVNC and websockify on <code>127.0.0.1:6080</code> and prints a one-tap link, so the phone's own browser opens the IDE with nothing installed.</li>
+</ul>
+<p>Both were verified from the device side, not only from inside the container — which is the difference between "the service is listening" and "the phone can reach it".</p>
+
+<h2>Numbers</h2>
+<ul>
+<li>Cold start with nothing running — no X server, no <code>DISPLAY</code>, no <code>IDEA_JDK</code>: welcome window at <strong>27–33 s</strong>.</li>
+<li>RSS at first paint <strong>65 MB</strong>, around <strong>830 MB</strong> once the welcome screen is fully loaded.</li>
+<li>Heap capped at <code>-Xmx1024m</code> by the installer, because the phone shares RAM with everything else. The shipped 2048 MB default is not a phone default.</li>
+<li>Disk: 4.1 GB installed, plus 1.4 GB for the tarball.</li>
+</ul>
+
+<h2>Two lessons worth stealing</h2>
+<p><strong>A socket file is not a server, exactly as a pidfile is not a process.</strong> When the X server dies, <code>/tmp/.X11-unix/X99</code> is left behind, and a client that trusts the file fails deep inside the JVM with an <code>ExceptionInInitializerError</code> from <code>XToolkit</code>. The launcher now probes the display four ways before using it and restarts it when nothing answers.</p>
+<p><strong><code>pgrep -f</code> matches its own caller.</strong> A stop routine written as <code>pgrep -f "websockify .*:6080"</code> also matched the shell whose command line contained that text, and the first version killed itself. It uses a pidfile plus a <code>/proc/&lt;pid&gt;/cmdline</code> check instead, which cannot self-match. Any "is it running?" check written from a pattern has this bug until proven otherwise.</p>
+
+<h2>What is still open</h2>
+<p>The JBR failure is <strong>worked around, not fixed</strong> — it still reproduces with the bundled runtime. If a later JBR release initialises GTK in a proot, the workaround can go. No binaries are redistributed: the installer downloads IntelliJ from JetBrains, and the MIT licence here covers the scripts and documentation only.</p>
+<p>The scripts, the GTK reproducer and the full investigation are in <a href="https://github.com/digivasserver-ai/intellij-on-proot">digivasserver-ai/intellij-on-proot</a>.</p>
+
+</main>
+<footer class="site">
+  <p>Written from measurements on a Galaxy S24 FE (SM-S721B), Android 17 (SDK 37), aarch64 openSUSE Tumbleweed proot. <a href="index.html">Back to home</a></p>
+</footer>
+</div>
+</body>
+</html>
