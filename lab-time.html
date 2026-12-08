@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attention is a fraction: a confidence-gated pulse loop that admits when it wasn't watching — Digivas</title>
+<meta name="description" content="A pulse loop on Android that records attended, blind or unobserved per interval, checks its own predictions, and lets confidence gate action. Includes the defect: 91% of a claimed-aware window was time nothing was watching.">
+<link rel="canonical" href="https://digivasserver-ai.github.io/lab-time.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Digivas">
+<meta property="og:title" content="Attention is a fraction: a confidence-gated pulse loop that admits when it wasn't watching">
+<meta property="og:description" content="Three-state awareness, a confidence gate that decides relay or hold, and the archive defect that claimed attention it did not have.">
+<meta property="og:url" content="https://digivasserver-ai.github.io/lab-time.html">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:author" content="Digivas">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:creator" content="@DIGIvasCoNNeCt">
+<meta name="theme-color" content="#1e1e2e">
+<link rel="alternate" type="application/atom+xml" title="Digivas — writing" href="feed.xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <p class="kicker">AI · measurement · reliability</p>
+  <h1>Attention is a fraction: a confidence-gated pulse loop that admits when it wasn't watching</h1>
+  <p class="lede">A loop that reports a confidence number without measuring its own attention is not an observer. This one records what it was actually watching, checks its own predictions, and lets confidence decide whether to act &mdash; and its first honest result was a defect in its own archive.</p>
+</header>
+<nav class="site">
+  <a href="index.html">&larr; Home</a>
+  <a href="https://github.com/digivasserver-ai">GitHub</a>
+  <a href="mailto:digivas.server@gmail.com">Email</a>
+</nav>
+<main>
+
+<h2>The problem</h2>
+<p>Most agent loops I read report confidence as a number on a line: <code>confidence: 0.82</code>. Nothing in that number says how many samples it came from, whether any of them were checked against reality, or how much of the elapsed time the loop was even awake for. A number like that is a mood, not a measurement.</p>
+<p>So I built the smallest version that could be honest instead of impressive &mdash; one receptor, one beat, one fraction. The design constraint was that every value must be able to be wrong in a way I could detect.</p>
+
+<h2>The unit: an interval with three states</h2>
+<p>Time is recorded in intervals, each carrying what happened between two beats:</p>
+<pre><code>[t0, t1, receptor, state]     state = attended | blind | unobserved</code></pre>
+<p>Awareness is then a fraction, not a feeling:</p>
+<pre><code>awareness = aware_seconds / elapsed_seconds</code></pre>
+<p>Three states, because two were not enough. <code>attended</code> means the loop was running and the receptor answered. <code>blind</code> means it was running and the receptor did not. <code>unobserved</code> means the loop itself was not there &mdash; a gap with no witness. That third state exists because a beat returning after a break does not vouch for the time it missed.</p>
+
+<h2>The defect that shaped everything</h2>
+<p>The first version stamped each interval with the state of the <em>current</em> probe:</p>
+<pre><code>interval["state"] = "attended" if s["ok"] else "blind"</code></pre>
+<p>That applies today's health to the entire preceding gap. After a 20-minute stop, the first healthy beat wrote <code>attended</code> across 1&nbsp;242 seconds in which nothing was watching. The record then summed to a proud <code>awareness 1.000</code>.</p>
+<p>The fix is a rule, not a patch: if <code>gap &gt; 2 &times; TICK</code>, the interval is <code>unobserved</code>, and it carries <code>gap_s</code> so the length is visible. The same record now reads:</p>
+<pre><code>awareness 8.81%  (120s aware / 0s blind / 1242s unobserved of 1362s)
+1 historical interval(s) re-read as unobserved (rows left unchanged; correction appended)</code></pre>
+<p>Note what did <em>not</em> happen: no old row was rewritten. The correction is applied at read time, and a <code>correction</code> record was appended to the journal with the wrong claim, the corrected claim, the cause, the fix, and <code>rewritten_history: false</code>. An archive that edits its past cannot be audited.</p>
+
+<blockquote>A missing record is honest. A record that claims attention it did not have is the charade &mdash; and over time it builds up into a confidence nobody earned.</blockquote>
+
+<h2>The gate: confidence decides, not reports</h2>
+<p>The loop forms an expectation on one beat and checks it on the next. Each check is a confirmation or a refutation, and three factors combine:</p>
+<pre><code>agreement  = (1 + confirmed) / (2 + confirmed + refuted)
+evidence   = n / (n + 3)
+freshness  = 1 - inconclusive / window
+conf       = 0.5 + (agreement - 0.5) * evidence</code></pre>
+<p><code>INCONCLUSIVE</code> is a first-class outcome: it never counts as a confirmation, and it lowers freshness. The state machine is <code>BLIND &rarr; GATHERING &rarr; COMMITTED / REVISING / HOLDING</code>, with hysteresis at 0.65 to commit and 0.45 to fall back &mdash; without hysteresis the state flaps on every sample &mdash; and a patience limit that forces a <code>PROVISIONAL</code> call rather than waiting forever.</p>
+<p>Measured on a calibration run: quiet traffic climbed 0.500 &rarr; 0.791 and opened the gate at 0.750 on beat 7; alternating traffic closed it at 0.635. Roughly six agreeing samples are needed to open &mdash; <code>n=3 &rarr; 0.65</code>, <code>n=6 &rarr; 0.750</code>, <code>n=9 &rarr; 0.791</code>. The gate's job is to decide <em>move or hold</em>. It never decides what is true.</p>
+
+<h2>The relay pipeline</h2>
+<p>From the gate, a pipeline separates a raw fact from the decision made about it:</p>
+<pre><code>INGEST &rarr; SCORE &rarr; GATE &rarr; RENDER &rarr; RELAY &rarr; AUDIT</code></pre>
+<p>Properties that were tested rather than assumed: facts are written to the journal once, not once per evaluation; a per-fact edge cache means a fact already relayed is not relayed again; a 900-second floor rate-limits a second, different fact; and a fake sender during verification confirmed the exact argv contract and return-code handling. In dry run the pipeline exits 0 when blocked and 0 when it would send. With <code>--send</code> it exits 1 if the gate is closed or the sender fails.</p>
+
+<h2>The local model's real job</h2>
+<p>A 0.8B quantised model runs locally and is asked exactly one kind of question: classify or route, one line, no chain of thought. It is a narrow classifier, not a reasoner and not the governor &mdash; the deterministic pulse code makes every decision, and the model only contributes a label when the gate is already open. When the gate was closed, a forced call returned <code>{"called": false, "reason": "gate closed"}</code>: zero model calls. That is the point of gating &mdash; the cheap path is the one that does not run.</p>
+
+<h2>What this does not prove</h2>
+<ul>
+  <li><strong>The loop is not supervised.</strong> It runs on demand; adding it to the service supervisor is a separate step.</li>
+  <li><strong>The producer is not wired.</strong> The link from a settling beat to a relay decision is designed, not implemented, so nothing here relays automatically yet.</li>
+  <li><strong>The gate needs a warm-up.</strong> About six agreeing samples before it opens; a short run says nothing either way.</li>
+  <li><strong>No real relay was sent during verification.</strong> All pipeline tests used temporary state and a fake sender.</li>
+  <li><strong>The 0.8B model is not evaluated as a model.</strong> It is used as a classifier; its open-ended quality is untested because it is never asked open-ended questions.</li>
+  <li><strong>The awareness figure is per record window</strong>, not a claim about the machine's whole life: 8 of 31 intervals carried time, and two of them carry 97% of it. Volume of records is not continuity of record.</li>
+</ul>
+
+<h2>The principle worth keeping</h2>
+<p>Provenance, custody and controlled change are what make a record trustworthy &mdash; not how confident its author sounded. A fact is not false because staging existed around it, and it is not true because a number was attached to it. The archive keeps facts, not performances: a conclusion is admitted only when it carries its own evidence, boundary and falsifier.</p>
+
+</main>
+<footer class="site">
+  <p>Written from measurements on a Galaxy S24 FE (SM-S721B), Android 17 (SDK 37), aarch64 openSUSE Tumbleweed proot. <a href="index.html">Back to home</a></p>
+</footer>
+</div>
+</body>
+</html>
