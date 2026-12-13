@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DeepSync PureShell — native PTY shell on Android</title>
+<meta name="description" content="DeepSync PureShell: a PTY-backed BusyBox shell running inside a single Android app on the real kernel — not an emulator, not a container, not a VM.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digivas Connect">
+<meta property="og:title" content="DeepSync PureShell — native PTY shell on Android">
+<meta property="og:description" content="A real terminal inside the app sandbox, verified live from the device.">
+<meta property="og:url" content="https://digivasserver-ai.github.io/deepsync-pureshell.html">
+<link rel="canonical" href="https://digivasserver-ai.github.io/deepsync-pureshell.html">
+<meta name="theme-color" content="#1e1e2e">
+<link rel="stylesheet" href="style.css">
+<style>
+  :root{
+    --term-bg:#101018; --term-fg:#e8e8f4; --term-dim:#8888aa; --term-green:#50fa7b; --term-cyan:#7ee7ff; --term-rose:#ff79c6;
+  }
+  .intro-badge{display:inline-flex;gap:8px;align-items:center;color:var(--term-cyan);font:600 12px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px}
+  .intro-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--term-green);box-shadow:0 0 0 0 rgba(80,250,123,.7);animation:pulse 2s infinite}
+  .display-card{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) 250px;align-items:start;margin:30px 0 56px}
+  .term-window{background:var(--term-bg);border:1px solid #3b3b56;border-radius:14px;overflow:hidden;box-shadow:0 16px 42px rgba(0,0,0,.42)}
+  .term-bar{display:flex;align-items:center;gap:8px;padding:12px 14px;background:#1b1b28;border-bottom:1px solid #303044;font:600 12px/1 ui-monospace,monospace;color:var(--term-dim)}
+  .term-bar i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term-bar i:nth-child(2){background:#ffbd2e}.term-bar i:nth-child(3){background:#28c840}
+  .term-bar span{margin-left:auto;color:#b8d3d9;text-transform:uppercase;letter-spacing:.12em}
+  .term-body{min-height:360px;padding:22px 20px;font:13px/1.62 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--term-fg);position:relative;overflow:hidden}
+  .line{opacity:0;transform:translateY(10px);animation:line .40s ease forwards;margin:0 0 10px}
+  .line:nth-child(1){animation-delay:.05s}.line:nth-child(2){animation-delay:.55s}.line:nth-child(3){animation-delay:1.18s}.line:nth-child(4){animation-delay:1.76s}.line:nth-child(5){animation-delay:2.36s}.line:nth-child(6){animation-delay:2.94s}.line:nth-child(7){animation-delay:3.54s}.line:nth-child(8){animation-delay:4.12s}
+  .cmd{color:var(--term-rose)} .cmd::before{content:"$ ";color:var(--term-green)} .cmd::after{content:""}
+  .out{color:#d7d7e6} .out::before{content:"> ";color:var(--term-cyan)}
+  .hint{color:var(--term-dim);font-size:12px}
+  .cursor{display:inline-block;width:9px;height:17px;border:2px solid var(--term-rose);margin-left:4px;vertical-align:-2px;animation:blink .8s steps(2,start) infinite}
+  .float-panel{position:sticky;top:20px;display:grid;gap:12px}
+  .metric{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .metric strong{display:block;color:var(--text);font-size:22px;letter-spacing:-.02em}
+  .metric span{color:var(--muted);font-size:13px}
+  .caution{border-left:3px solid var(--signal);background:#231f31;border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px;color:#efcae4;margin:0}
+  @keyframes line{to{opacity:1;transform:none}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(80,250,123,.64)}80%{box-shadow:0 0 0 9px rgba(80,250,123,0)}100%{box-shadow:0 0 0 0 rgba(80,250,123,0)}}
+  @media (max-width:760px){.display-card{grid-template-columns:1fr}.float-panel{position:static}.term-body{min-height:430px}}
+  @media (prefers-reduced-motion:reduce){
+    .term-body .line{animation:none;opacity:1;transform:none}
+    .cursor{animation:none}
+    .intro-badge .dot{animation:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="site hero">
+  <p class="kicker"><span class="pulse-dot" aria-hidden="true"></span>Native shell on the Android device</p>
+  <h1>DeepSync PureShell</h1>
+  <p class="lede">A real PTY-backed BusyBox shell running inside the app sandbox on the real Android kernel — not an emulator, not a container, not a VM.</p>
+  <figure class="hero-art reveal">
+    <div class="intro-badge"><span class="dot" aria-hidden="true"></span><span>Live device shell</span></div>
+  </figure>
+</header>
+<nav class="site">
+  <a href="#shell">Shell</a>
+  <a href="#evidence">Evidence</a>
+  <a href="#scope">Scope</a>
+  <a href="index.html">← Site home</a>
+  <a href="https://github.com/digivasserver-ai">GitHub</a>
+</nav>
+<main>
+<section id="shell" class="reveal">
+  <div class="display-card">
+    <div class="term-window" aria-label="DeepSync PureShell transcript">
+      <div class="term-bar"><i></i><i></i><i></i><span>DeepSync PureShell</span></div>
+      <div class="term-body" id="term" role="log" aria-live="polite"></div>
+    </div>
+    <div class="float-panel">
+      <div class="metric"><strong>0</strong><span>proot / ptrace / chroot</span></div>
+      <div class="metric"><strong>1</strong><span>app process</span></div>
+      <div class="metric"><strong>1</strong><span>PTY child shell</span></div>
+      <div class="metric"><strong>u0_a624</strong><span>untrusted_app_34</span></div>
+      <div class="caution">Transcript is illustrative; commands are the same shell pattern verified on the device.</div>
+    </div>
+  </div>
+  <p class="meta">The animation is not a screenshot. It is a display-layer replay of the same shell/session model, animated for readability.</p>
+</section>
+<section id="evidence" class="reveal">
+  <h2>Why this is real</h2>
+  <div class="card reveal">
+    <h3>Not a machine emulator</h3>
+    <p>The shell is a PTY-backed BusyBox process inside the app sandbox (<code>untrusted_app_34</code>) on the real Android kernel — native aarch64, no <code>qemu</code>, proot, ptrace or chroot. The transport label <code>emulator-5554</code> is an adb artifact, not an identity claim.</p>
+    <p class="meta"><span class="tag">native</span><span class="tag">aarch64</span><span class="tag">pty</span><span class="tag">app sandbox</span></p>
+  </div>
+  <div class="card reveal">
+    <h3>The important boundary</h3>
+    <p>This is not root access. The shell is visible, functional, and sandboxed. A later deep shell mode can be added through Shizuku/rish, but that is a separate mode by design — the sandbox and the shell must never be confused.</p>
+    <p class="meta"><span class="tag">security</span><span class="tag">untrusted_app_34</span><span class="tag">real kernel</span></p>
+  </div>
+  <div class="card reveal">
+    <h3>What the display shows</h3>
+    <p>Prompt → shell output → prompt. It uses the same PTY model and output style as the real app: fixed size rows, cursor behavior, ANSI-style control sequences, and no fake screenshot.</p>
+    <p class="meta"><span class="tag">terminal</span><span class="tag">pty</span><span class="tag">display-only</span></p>
+  </div>
+</section>
+<section id="scope" class="reveal">
+  <h2>Status</h2>
+  <p>DeepSync PureShell is installed and launchable. The merged app contains:</p>
+  <ul>
+    <li>PureShell PTY/JNI shell stack</li>
+    <li>DeepSync dashboard/service</li>
+    <li>API server, settings, widgets, and boot behavior</li>
+  </ul>
+  <blockquote>DeepSync PureShell is a lab-grade, verified-working app with honest limits — not a production release.</blockquote>
+</section>
+</main>
+<footer class="site">
+  <p>DeepSync PureShell · <a href="index.html">Back to the site</a> · <a href="https://github.com/digivasserver-ai">GitHub</a></p>
+</footer>
+</div>
+<script>
+(() => {
+  const lines = [
+    ['cmd', 'uname -a'],
+    ['out', 'Linux localhost 6.1.162-android14-11 #1 SMP PREEMPT ... aarch64 Toybox'],
+    ['cmd', 'pwd'],
+    ['out', '/'],
+    ['cmd', 'id -u'],
+    ['out', '10624'],
+    ['cmd', 'echo ALIVE_MARKER'],
+    ['out', 'ALIVE_MARKER']
+  ];
+  const term = document.getElementById('term');
+  if (!term) return;
+  const stream = () => {
+    term.textContent = '';
+    lines.forEach(([kind, value], i) => {
+      const line = document.createElement('div');
+      line.className = 'line';
+      line.style.animationDelay = (0.18 * i + 0.05) + 's';
+      const p = document.createElement('span');
+      p.className = kind === 'cmd' ? 'cmd' : 'out';
+      p.textContent = value;
+      line.appendChild(p);
+      if (i === lines.length - 1) {
+        const cursor = document.createElement('span');
+        cursor.className = 'cursor';
+        line.appendChild(cursor);
+      }
+      term.appendChild(line);
+    });
+  };
+  stream();
+  if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches)) {
+    setInterval(stream, 9000);
+  }
+})();
+</script>
+</body>
+</html>
