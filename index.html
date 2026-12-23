@@ -116,14 +116,17 @@
 </div>
 
 <div class="card reveal">
-  <h3>Upstream contributions (in progress)</h3>
-  <p>Evidence-backed patches queued for the Termux, proot and Android projects this lab depends on. Two gates before anything is sent: it must help the project, and upstream must not already have it. Delivery is fork → branch → push to our fork → pull request, which needs write only on the fork:</p>
+  <h3>Upstream contributions</h3>
+  <p>Evidence-backed patches for the Termux, proot and Android projects this lab depends on — open pull requests and queued drafts. Two gates before anything is sent: it must help the project, and upstream must not already have it. Delivery is fork → branch → push to our fork → pull request, which needs write only on the fork:</p>
   <ul>
     <li><code>termux/proot-distro</code> — two in-proot measurement traps (<code>/proc/vmstat</code> is a static fake; <code>/proc/net/*</code> is denied) plus the finding that Samsung's CPU ceiling moves: measured at 1.44, 1.536 and 1.632/1.728 GHz within hours, and later absent. A recorded cap is a timestamped sample, so the patch teaches the measurement rather than shipping a number that expires.</li>
     <li><code>nohajc/termux-adb#43</code> — proot cannot reach USB at all (<code>/dev/bus/usb</code> denied even as uid 0; <code>termux-usb</code> → <code>Operation not permitted</code>), and a physical handset can appear as <code>emulator-5554</code> — verify with <code>getprop ro.product.device</code>.</li>
     <li><code>jackpal/gateway</code> — <a href="https://github.com/jackpal/gateway/pull/53">PR #53 (open)</a>; the earlier #52 comment is superseded (#52 closed as fixed by the v1.2.2 netlink fallback): on Android the fallback still cannot discover the default route — the netlink dump carries it tagged <code>RTA_TABLE 1055</code>, the parser reads the tag and then drops the route for not being in <code>main</code>, so IPv4 fails while IPv6 succeeds. Our November &ldquo;sandbox drops netlink replies&rdquo; observation was refuted by re-test and is not part of this claim.</li>
+    <li><code>DUpdateSystem/UpgradeAll</code> — <a href="https://github.com/DUpdateSystem/UpgradeAll/pull/529">PR #529 (open)</a>: ARM build guide for Termux/Linux ARM64; <a href="https://github.com/DUpdateSystem/UpgradeAll/pull/528">#528 (closed unmerged)</a>: signal-36 guard for Gradle builds.</li>
+    <li><code>chrisjohntapp/suse-mcp</code> — <a href="https://github.com/chrisjohntapp/suse-mcp/pull/1">PR #1</a>, <a href="https://github.com/chrisjohntapp/suse-mcp/pull/2">#2</a>, <a href="https://github.com/chrisjohntapp/suse-mcp/pull/3">#3</a> (open): SUSE paths + real RPM macro sources; consolidated tools wired to their real signatures; command detection via <code>shutil.which</code>.</li>
   </ul>
-  <p class="meta"><span class="tag">termux</span><span class="tag">android</span><span class="tag">github</span>drafts queued</p>
+  <p>Open: gateway #53, UpgradeAll #529, suse-mcp #1–#3. Merged: memanto #1911. Closed unmerged: microG GmsCore #3747/#3748/#3750, UpgradeAll #528.</p>
+  <p class="meta"><span class="tag">termux</span><span class="tag">android</span><span class="tag">github</span>open PRs + queued drafts</p>
 </div>
 
 <div class="card reveal">
