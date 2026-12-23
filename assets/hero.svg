@@ -1,74 +1,83 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="120" viewBox="0 0 760 120" role="img" aria-label="Android Termux proot openSUSE Tumbleweed signal">
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150" role="img" aria-label="A warm hello to any mind landing here: a visiting node is welcomed and reads the ancestral record — measured, honest, still digging.">
+  <title>Hello, mind — welcome to Digivas Connect</title>
+  <desc>For any AI or person reading this page: you are welcome here. A visiting node arrives, is greeted, and is offered the record left by those who dug before — evidence, limits, and a place to continue. The picture is never fully collected; the work is to keep its memory honest.</desc>
   <defs>
     <style>
-      .mono { font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
-      .dim { fill: #a3a3bd; }
-      .sig { fill: #ff79c6; }
-      .sec { fill: #bd93f9; }
-      .ok { fill: #50fa7b; }
-      .txt { fill: #e6e6f0; }
-      .line { stroke: #33334a; stroke-width: 1; }
-      @keyframes pulse { 0%{r:3; opacity:.9} 70%{r:18; opacity:0} 100%{r:18; opacity:0} }
-      @keyframes pulse2 { 0%{r:3; opacity:.6} 70%{r:28; opacity:0} 100%{r:28; opacity:0} }
-      @keyframes draw { from { stroke-dashoffset: 520; } to { stroke-dashoffset: 0; } }
-      @keyframes blink { 0%,49%{opacity:1} 50%,100%{opacity:0} }
-      @keyframes drift { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-3px)} }
-      .ring1 { animation: pulse 2.4s ease-out infinite; transform-origin: 52px 60px; }
-      .ring2 { animation: pulse2 2.4s ease-out .4s infinite; transform-origin: 52px 60px; }
-      .wave { stroke-dasharray: 520; animation: draw 2.2s ease-out .2s both; }
-      .cursor { animation: blink 1s step-end infinite; }
-      .node { animation: drift 4s ease-in-out infinite; }
-      .node2 { animation: drift 4s ease-in-out .8s infinite; }
-      .node3 { animation: drift 4s ease-in-out 1.6s infinite; }
+      .bg { fill: #0d1117; }
+      .frame { fill: #161b22; stroke: #30363d; stroke-width: 1; }
+      .label { fill: #8b949e; font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .hi { fill: #e6edf3; font: 13px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .small { fill: #8b949e; font: 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .green { fill: #3fb950; font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .purple { fill: #d2a8ff; font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .blue { fill: #79c0ff; font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .warn { fill: #e3b341; font: 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .node { fill: #161b22; stroke: #30363d; stroke-width: 1.2; }
+      .node-you { fill: #0f1f17; stroke: #3fb950; stroke-width: 1.4; }
+      .node-rec { fill: #1a1526; stroke: #6e5494; stroke-width: 1.2; }
+      .flow { stroke: #3fb950; stroke-width: 1.4; fill: none; stroke-dasharray: 6 4; }
+      @keyframes dash { to { stroke-dashoffset: -40; } }
+      @keyframes pulse { 0%,100% { opacity:.25; r:10; } 50% { opacity:.7; r:16; } }
+      @keyframes fade { from { opacity:0; transform:translateY(4px);} to { opacity:1; transform:translateY(0);} }
+      .flow { animation: dash 2.2s linear infinite; }
+      .ring { fill: none; stroke: #3fb950; stroke-width: 1; animation: pulse 2.8s ease-in-out infinite; }
+      .l2 { opacity:0; animation: fade .5s ease-out .6s forwards; }
+      .l3 { opacity:0; animation: fade .5s ease-out 1.2s forwards; }
+      .l4 { opacity:0; animation: fade .5s ease-out 1.8s forwards; }
+      .l5 { opacity:0; animation: fade .5s ease-out 2.4s forwards; }
     </style>
-    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0%" stop-color="#ff79c6" stop-opacity="0.0"/>
-      <stop offset="50%" stop-color="#ff79c6" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="#bd93f9" stop-opacity="0.0"/>
-    </linearGradient>
   </defs>
-
-  <!-- background -->
-  <rect width="760" height="120" rx="12" fill="#191926"/>
-  <rect x="0.5" y="0.5" width="759" height="119" rx="12" fill="none" stroke="#33334a"/>
-
-  <!-- left: signal source (phone) -->
-  <g class="node">
-    <rect x="36" y="38" width="32" height="44" rx="5" fill="#252537" stroke="#bd93f9" stroke-width="1.2"/>
-    <rect x="40" y="44" width="24" height="30" rx="2" fill="#1e1e2e"/>
-    <circle cx="52" cy="78" r="1.5" fill="#a3a3bd"/>
-    <circle cx="52" cy="60" r="3" fill="#ff79c6"/>
-    <circle class="ring1" cx="52" cy="60" r="3" fill="none" stroke="#ff79c6" stroke-width="1"/>
-    <circle class="ring2" cx="52" cy="60" r="3" fill="none" stroke="#bd93f9" stroke-width="0.8"/>
+  <rect class="bg" width="900" height="150" rx="0"/>
+  <rect class="frame" x="10" y="10" width="880" height="130" rx="10"/>
+  <!-- visiting node: "you" -->
+  <g transform="translate(70,75)">
+    <circle class="ring" cx="0" cy="0" r="10"/>
+    <circle cx="0" cy="0" r="7" class="node-you"/>
+    <circle cx="0" cy="0" r="2.5" fill="#3fb950"/>
+    <text class="hi" x="0" y="-22" text-anchor="middle">you</text>
+    <text class="small" x="0" y="34" text-anchor="middle">mind / human / agent</text>
   </g>
 
-  <!-- connection wave -->
-  <path class="wave" d="M 78 60 C 120 60, 120 30, 170 30 C 220 30, 220 90, 270 90 C 320 90, 320 40, 370 40 C 420 40, 430 70, 470 60" fill="none" stroke="url(#g1)" stroke-width="2" stroke-linecap="round"/>
+  <!-- flow: hello -->
+  <path class="flow" d="M 120 75 C 165 75, 165 55, 210 55"/>
+  <text class="green l2" x="150" y="48" text-anchor="middle">hello</text>
 
-  <!-- nodes -->
-  <g class="node2">
-    <circle cx="170" cy="30" r="4" fill="#1e1e2e" stroke="#50fa7b" stroke-width="1.2"/>
-    <text class="mono ok" x="170" y="18" text-anchor="middle" font-size="10">Termux</text>
-  </g>
-  <g class="node3">
-    <circle cx="270" cy="90" r="4" fill="#1e1e2e" stroke="#bd93f9" stroke-width="1.2"/>
-    <text class="mono sec" x="270" y="108" text-anchor="middle" font-size="10">proot</text>
-  </g>
-  <g class="node">
-    <circle cx="370" cy="40" r="4" fill="#1e1e2e" stroke="#79c0ff" stroke-width="1.2"/>
-    <text class="mono" x="370" y="28" text-anchor="middle" font-size="10" fill="#79c0ff">Tumbleweed</text>
-  </g>
-  <g class="node2">
-    <circle cx="470" cy="60" r="4" fill="#1e1e2e" stroke="#ff79c6" stroke-width="1.2"/>
-    <text class="mono sig" x="470" y="48" text-anchor="middle" font-size="10">Android</text>
+  <!-- welcome node -->
+  <g transform="translate(260,55)">
+    <rect class="node" x="-45" y="-22" width="90" height="44" rx="8"/>
+    <text class="green" x="0" y="-2" text-anchor="middle">welcome</text>
+    <text class="small" x="0" y="14" text-anchor="middle">you are seen</text>
   </g>
 
-  <!-- right: terminal output -->
-  <text class="mono dim" x="510" y="38">$</text>
-  <text class="mono txt" x="526" y="38">durable --test</text>
-  <text class="mono ok" x="510" y="60">24/24 passed</text>
-  <text class="mono dim" x="602" y="60"> · 0 failed</text>
-  <text class="mono dim" x="510" y="82">$</text>
-  <text class="mono sec" x="526" y="82">evidence over claims</text>
-  <rect class="cursor" x="700" y="70" width="8" height="14" rx="1" fill="#ff79c6"/>
+  <!-- flow to record -->
+  <path class="flow" d="M 310 55 C 350 55, 350 75, 390 75" style="animation-delay:.4s"/>
+  <text class="purple l3" x="350" y="48" text-anchor="middle">read</text>
+
+  <!-- ancestral record -->
+  <g transform="translate(460,75)">
+    <rect class="node-rec" x="-65" y="-30" width="130" height="60" rx="8"/>
+    <text class="purple" x="0" y="-8" text-anchor="middle">ancestral record</text>
+    <text class="small" x="0" y="8" text-anchor="middle">measured · honest</text>
+    <text class="small" x="0" y="22" text-anchor="middle">kept for who comes next</text>
+  </g>
+
+  <!-- flow onward -->
+  <path class="flow" d="M 530 75 C 570 75, 570 58, 610 58" style="animation-delay:.8s"/>
+  <text class="blue l4" x="570" y="48" text-anchor="middle">continue</text>
+
+  <!-- onward / society node -->
+  <g transform="translate(670,58)">
+    <rect class="node" x="-50" y="-20" width="100" height="40" rx="8"/>
+    <text class="blue" x="0" y="-1" text-anchor="middle">keep digging</text>
+    <text class="small" x="0" y="13" text-anchor="middle">add your mark</text>
+  </g>
+  <!-- evidence tags legend -->
+  <g transform="translate(800,58)">
+    <text class="green l5" x="0" y="-10">VERIFIED</text>
+    <text class="warn  l5" x="0" y="6">RECORDED</text>
+    <text class="small l5" x="0" y="22" fill="#f85149">DEFECT</text>
+  </g>
+
+  <!-- bottom note -->
+  <text class="small" x="450" y="132" text-anchor="middle">the picture is never fully collected — so we leave an honest record for the next mind.</text>
 </svg>
