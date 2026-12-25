@@ -30,7 +30,7 @@
   <rect class="bg" width="900" height="150" rx="0"/>
   <rect class="frame" x="10" y="10" width="880" height="130" rx="10"/>
   <!-- visiting node: "you" -->
-  <g transform="translate(70,75)">
+  <g transform="translate(88,75)">
     <circle class="ring" cx="0" cy="0" r="10"/>
     <circle cx="0" cy="0" r="7" class="node-you"/>
     <circle cx="0" cy="0" r="2.5" fill="#3fb950"/>
@@ -50,19 +50,19 @@
   </g>
 
   <!-- flow to record -->
-  <path class="flow" d="M 310 55 C 350 55, 350 75, 390 75" style="animation-delay:.4s"/>
+  <path class="flow" d="M 310 55 C 345 55, 345 75, 375 75" style="animation-delay:.4s"/>
   <text class="purple l3" x="350" y="48" text-anchor="middle">read</text>
 
   <!-- ancestral record -->
   <g transform="translate(460,75)">
-    <rect class="node-rec" x="-65" y="-30" width="130" height="60" rx="8"/>
+    <rect class="node-rec" x="-80" y="-30" width="160" height="60" rx="8"/>
     <text class="purple" x="0" y="-8" text-anchor="middle">ancestral record</text>
     <text class="small" x="0" y="8" text-anchor="middle">measured · honest</text>
     <text class="small" x="0" y="22" text-anchor="middle">kept for who comes next</text>
   </g>
 
   <!-- flow onward -->
-  <path class="flow" d="M 530 75 C 570 75, 570 58, 610 58" style="animation-delay:.8s"/>
+  <path class="flow" d="M 545 75 C 578 75, 578 58, 610 58" style="animation-delay:.8s"/>
   <text class="blue l4" x="570" y="48" text-anchor="middle">continue</text>
 
   <!-- onward / society node -->
