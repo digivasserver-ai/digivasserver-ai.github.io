@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DeepSync PureShell — native PTY shell on Android</title>
-<meta name="description" content="DeepSync PureShell: a PTY-backed BusyBox shell running inside a single Android app on the real kernel — not an emulator, not a container, not a VM.">
+<meta name="description" content="DeepSync PureShell: a PTY-backed bundled Apache-2.0 shell running inside a single Android app on the real kernel — 52/52 conformance, 36/36 differential vs dash, signal-36-durable. Not an emulator, not a container, not a VM.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Digivas Connect">
 <meta property="og:title" content="DeepSync PureShell — native PTY shell on Android">
@@ -52,7 +52,7 @@
 <header class="site hero">
   <p class="kicker"><span class="pulse-dot" aria-hidden="true"></span>Native shell on the Android device</p>
   <h1>DeepSync PureShell</h1>
-  <p class="lede">A real PTY-backed BusyBox shell running inside the app sandbox on the real Android kernel — not an emulator, not a container, not a VM.</p>
+  <p class="lede">A real PTY-backed bundled Apache-2.0 shell (<code>shell.c</code>, no BusyBox, no GPL) running inside the app sandbox on the real Android kernel — not an emulator, not a container, not a VM.</p>
   <figure class="hero-art reveal">
     <div class="intro-badge"><span class="dot" aria-hidden="true"></span><span>Live device shell</span></div>
   </figure>
@@ -76,6 +76,8 @@
       <div class="metric"><strong>1</strong><span>app process</span></div>
       <div class="metric"><strong>1</strong><span>PTY child shell</span></div>
       <div class="metric"><strong>u0_a624</strong><span>untrusted_app_34</span></div>
+      <div class="metric"><strong>52/52</strong><span>conformance harness</span></div>
+      <div class="metric"><strong>36/36</strong><span>differential vs dash</span></div>
       <div class="caution">Transcript is illustrative; commands are the same shell pattern verified on the device.</div>
     </div>
   </div>
@@ -85,7 +87,7 @@
   <h2>Why this is real</h2>
   <div class="card reveal">
     <h3>Not a machine emulator</h3>
-    <p>The shell is a PTY-backed BusyBox process inside the app sandbox (<code>untrusted_app_34</code>) on the real Android kernel — native aarch64, no <code>qemu</code>, proot, ptrace or chroot. The transport label <code>emulator-5554</code> is an adb artifact, not an identity claim.</p>
+    <p>The shell is a PTY-backed bundled process inside the app sandbox (<code>untrusted_app_34</code>) on the real Android kernel — native aarch64, no <code>qemu</code>, proot, ptrace or chroot. The transport label <code>emulator-5554</code> is an adb artifact, not an identity claim.</p>
     <p class="meta"><span class="tag">native</span><span class="tag">aarch64</span><span class="tag">pty</span><span class="tag">app sandbox</span></p>
   </div>
   <div class="card reveal">
@@ -98,6 +100,11 @@
     <p>Prompt → shell output → prompt. It uses the same PTY model and output style as the real app: fixed size rows, cursor behavior, ANSI-style control sequences, and no fake screenshot.</p>
     <p class="meta"><span class="tag">terminal</span><span class="tag">pty</span><span class="tag">display-only</span></p>
   </div>
+  <div class="card reveal">
+    <h3>Durability you can test</h3>
+    <p>The bundled shell ignores the lab's profiler signal (36) at startup in every mode — children inherit the ignore, and <code>trap '' 36</code> is explicit and listable. Files can be published atomically with <code>atomic_write</code> (same-directory temp, fsync, rename, directory fsync), and compound redirections after <code>done</code>/<code>fi</code>/<code>esac</code>/<code>}</code> apply to the whole compound. All of it battery-tested on a real phone under external signal injection, not just syntax-checked.</p>
+    <p class="meta"><span class="tag">signal-36 durable</span><span class="tag">atomic_write</span><span class="tag">dash-differential</span></p>
+  </div>
 </section>
 <section id="scope" class="reveal">
   <h2>Status</h2>
@@ -106,6 +113,9 @@
     <li>PureShell PTY/JNI shell stack</li>
     <li>DeepSync dashboard/service</li>
     <li>API server, settings, widgets, and boot behavior</li>
+    <li>Bundled-shell durability: signal-36-resistant startup, <code>atomic_write</code>/<code>durable_write</code>, full compound redirection</li>
+    <li>Debug-gated loopback automation server (<code>autosrv</code>) in the demo app, with a Python bridge client</li>
+    <li>Arm64 shell binary that rebuilds byte-identically from source with the recorded canonical flags (other ABIs build-verified; exact-hash reproduction outstanding)</li>
   </ul>
   <blockquote>DeepSync PureShell is a lab-grade, verified-working app with honest limits — not a production release.</blockquote>
 </section>
