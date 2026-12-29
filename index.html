@@ -1,200 +1,116 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Digivas Connect — AI systems integration, learning and orchestration</title>
-<meta name="description" content="Digivas Connect (Digivasconnect PTY) is an AI systems practice: agent memory and guardrails, condition design, work orchestration, and integration across Linux, Windows and Android. Evidence-first notes, published with their limits.">
-<link rel="canonical" href="https://digivasserver-ai.github.io/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Digivas">
-<meta property="og:title" content="Digivas Connect — AI systems integration, learning and orchestration">
-<meta property="og:description" content="Agent memory and guardrails, condition design, work orchestration, and integration across Linux, Windows and Android. Evidence-first engineering notes, published with their limits.">
-<meta property="og:url" content="https://digivasserver-ai.github.io/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@DigiDevTeam">
-<meta name="twitter:image" content="https://digivasserver-ai.github.io/assets/hero.svg">
-<meta name="theme-color" content="#1e1e2e">
-<link rel="alternate" type="application/atom+xml" title="Digivas — writing" href="feed.xml">
-<link rel="stylesheet" href="style.css">
-<link rel="icon" type="image/svg+xml" href="assets/hero.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DigivasConnect (Pty) Ltd — A contribution to computing evolution, without prejudice</title>
+  <meta name="description" content="DigivasConnect (Pty) Ltd (Eastern Cape, South Africa). An open contribution to computing evolution, without prejudice — AI systems that move freely with memory, honesty, and restraint.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#06120f">
+  <style>
+    :root { --bg:#06120f; --bg2:#0a1a15; --fg:#e6edf3; --muted:#9fb0c0; --line:#214038; --accent:#7ee787; --warm:#f0c36a; --max:900px; }
+    * { box-sizing: border-box; }
+    body { margin:0; font:16px/1.65 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif; color:var(--fg);
+      background: radial-gradient(1200px 500px at 70% -10%, #163a30 0%, var(--bg) 60%), var(--bg); }
+    a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 24px; }
+    .pill { display:inline-block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--warm);
+      border:1px solid #5a4a22; background:#1a160d; padding:6px 10px; border-radius:999px; }
+    h1 { font-size: clamp(28px, 5vw, 48px); line-height:1.15; margin:18px 0 10px; letter-spacing:-.02em; }
+    h2 { font-size: 24px; margin: 42px 0 10px; letter-spacing:-.01em; }
+    .lede { font-size: 18px; color: #cfe0ee; max-width: 760px; }
+    .muted { color: var(--muted); }
+    .cta { display:flex; gap:12px; flex-wrap:wrap; margin: 22px 0 6px; }
+    .btn { display:inline-block; padding:11px 16px; border-radius:10px; font-weight:600; border:1px solid var(--line); }
+    .btn.primary { background: var(--accent); color:#08210f; border-color: var(--accent); }
+    .btn.ghost { color: var(--fg); background: transparent; }
+    .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin-top: 18px; }
+    .card { background: linear-gradient(180deg, var(--bg2), #081412); border:1px solid var(--line); border-radius: 14px; padding: 18px; }
+    .card h3 { margin: 0 0 6px; font-size: 18px; color:var(--warm); }
+    .card p { margin: 0 0 10px; color: #c7d7e5; font-size: 15px; }
+    .meta { font-size: 13px; color: var(--muted); }
+    .note { border-left: 3px solid var(--warm); padding: 10px 14px; background:#12100a; color:#e8dcc4; border-radius: 0 8px 8px 0; margin: 18px 0; }
+    table { width:100%; border-collapse: collapse; margin-top: 12px; font-size: 15px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    th { color:var(--muted); font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+    footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+    nav { display:flex; gap:18px; flex-wrap:wrap; font-size:14px; color:var(--muted); margin:10px 0 20px; }
+  </style>
 </head>
 <body>
-<div class="wrap">
-<header class="site hero">
-  <p class="kicker"><span class="pulse-dot" aria-hidden="true"></span>Digivas Dev Project — the engineering arm of Digivas Connect.</p>
-  <h1>AI systems integration, learning &amp; orchestration — across Linux, Windows and Android.</h1>
-  <p class="lede">I build agent memory, security boundaries and reproducible systems, and write down the method so it can be taught. This is a research program, not a product pitch: the whole picture is never fully collected, so the work is to measure, tag what is known, state what is not, and keep digging. The host that produced it is a constraint, not the pitch.</p>
-  <figure class="hero-art reveal">
-    <img src="assets/hero.svg" alt="A warm hello to any mind landing here: a visiting node is welcomed and reads the ancestral record — measured, honest, still digging" width="900" height="150" loading="eager" decoding="async">
-  </figure>
-</header>
-<nav class="site">
-  <a href="#work">Work</a>
-  <a href="#performance">Performance</a>
-  <a href="#community">Community</a>
-  <a href="#writing">Writing</a>
-  <a href="#about">About</a>
-  <a href="https://github.com/digivasserver-ai">GitHub</a>
-  <a href="mailto:digivas.server@gmail.com">Email</a>
-</nav>
-<main>
+  <div class="wrap">
+    <div class="pill">Digivasconnect PTY (LTD) · Eastern Cape, South Africa</div>
+    <h1>A contribution to computing evolution, without prejudice.</h1>
+    <p class="lede">Computing should not be prejudiced by device, geography, income, or platform. If the hardware can do the work, the software should let it. If an AI can move, it should move freely — with memory, honesty, and restraint.</p>
+    <p class="muted">This is the public front door for project data and functions. Source code is private; access and adaptation go through the steward.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:digivas.server@gmail.com">Contact the steward</a>
+      <a class="btn ghost" href="https://github.com/digivasserver-ai">GitHub profile</a>
+    </div>
+    <nav>
+      <a href="#vision">Vision</a>
+      <a href="#freedoms">Four freedoms</a>
+      <a href="#functions">Functions</a>
+      <a href="#proof">Proof</a>
+      <a href="#steward">Stewardship</a>
+    </nav>
 
-<h2 id="work" class="reveal">Current work</h2>
+    <h2 id="vision">Vision</h2>
+    <p>DigivasConnect is not built solely for its founder, and not built solely for any one company. It is built as an open contribution to the ecosystem as a whole, for others to take further.</p>
+    <p>The work targets a simple standard: <strong>free-moving, but with restraints</strong> — memory, audit, and honesty about when it wasn't watching. Not caged. Not uncontrolled.</p>
 
-<div class="card reveal">
-  <h3>Signal — streaming app <span class="tag">product · source not yet public</span></h3>
-  <p>A product of the practice, not the practice itself — a terminal-dark Android streaming app built on a GPL-3.0 CloudStream fork (working product name: Signal). Dracula signal palette, a connect-glyph play-caret. Built on ARM64 via Gradle (AGP 9.1.1, compileSdk 37).</p>
-  <p class="meta"><span class="tag">android</span><span class="tag">kotlin</span><span class="tag">gradle</span>GPL-3.0</p>
-</div>
+    <h2 id="freedoms">The 4 freedoms, with restraints</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Freedom of device</h3>
+        <p>Existing phones and ARM hardware are real computers. PureShell demonstrates native ARM64 execution and local AI workloads on consumer phone hardware, without root and without a desktop.</p>
+      </div>
+      <div class="card">
+        <h3>Freedom of movement</h3>
+        <p>An AI should not be trapped in one app, one model, or one cloud. The work targets movement across Linux, Android, and local/remote models while carrying context forward.</p>
+      </div>
+      <div class="card">
+        <h3>Freedom of memory</h3>
+        <p>The AI Memory Layer provides continuity: versioned state, append-only corrections (history not rewritten), and guardrails in code.</p>
+      </div>
+      <div class="card">
+        <h3>Freedom with restraint</h3>
+        <p>Attention is measured, not claimed. Confidence is gated by evidence. Audit is append-only. Failures and defects are documented, not hidden.</p>
+      </div>
+    </div>
+    <div class="note">That last one is the difference: free-moving does not mean uncontrolled.</div>
 
-<div class="card reveal">
-  <h3><a href="https://github.com/digivasserver-ai/pureshell">PureShell — shell as a capability for Android</a> <span class="tag">1.3.0-rc1</span></h3>
-  <p>A real PTY-backed shell running in-process inside a single Android app on the real kernel — no root, no proot, no GPL. An embeddable Apache-2.0 SDK with a 52/52 conformance harness, 36/36 differential testing vs dash, signal-36-durable startup, atomic-write builtins and an ARM CI leg; the demo app adds an animated session display and loopback HTTP surfaces.</p>
-  <p class="meta"><span class="tag">android</span><span class="tag">kotlin</span><span class="tag">sdk</span><span class="tag">pty</span>Apache-2.0</p>
-  <p class="meta"><a href="https://github.com/digivasserver-ai/pureshell">Repository</a> · <a href="deepsync-pureshell.html">Animated display</a></p>
-</div>
+    <h2 id="functions">What this project does (functions)</h2>
+    <table>
+      <thead><tr><th>Function</th><th>What it provides</th><th>Status posture</th></tr></thead>
+      <tbody>
+        <tr><td><strong>PureShell</strong></td><td>PTY-backed in-process shell capability for Android/ARM64; native execution path on real hardware.</td><td>Verified on-device; reproducible evidence held by steward.</td></tr>
+        <tr><td><strong>AI Memory Layer</strong></td><td>Versioned memory/state, confidence-gated observations, guardrails in code, append-only audit/corrections.</td><td>Running in lab; defects and limits documented.</td></tr>
+        <tr><td><strong>Attention / restraint</strong></td><td>Measured attention and confidence gating; supervised services and honest failure reporting.</td><td>Evidence-first; claims tagged VERIFIED / RECORDED / DEFECT.</td></tr>
+        <tr><td><strong>MCP / integration surface</strong></td><td>Tool/resource/prompt interfaces for system awareness (health, logs, audit, remediation proposals) with read-only-by-default and human-approval boundaries.</td><td>Design/integration direction; exposed through stewarded access.</td></tr>
+      </tbody>
+    </table>
 
-<div class="card reveal">
-  <h3><a href="https://github.com/digivasserver-ai/durable-sh">durable-sh</a></h3>
-  <p>Single-file bash library for environments that kill short-lived processes: inherited signal immunity, atomic writes, parent-shell retries, git lock recovery. 24/24 tests, tagged releases.</p>
-  <p class="meta"><span class="tag">shell</span><span class="tag">android</span><span class="tag">reliability</span>MIT</p>
-</div>
+    <h2 id="proof">Proof, not promises</h2>
+    <div class="grid">
+      <div class="card"><h3>Verified on-device</h3><p>Work is exercised on Samsung ARM64 hardware in a real Android/Termux/proot lab environment.</p></div>
+      <div class="card"><h3>Failures kept</h3><p>Failures and defects are documented alongside successes. Corrections are appended; history is not rewritten.</p></div>
+      <div class="card"><h3>Reproducible by steward</h3><p>Reproducers and evidence packages are maintained for independent review. No claim is treated as done without evidence.</p></div>
+    </div>
 
-<div class="card reveal">
-  <h3><a href="https://github.com/digivasserver-ai/mcp-audit-toolkit">mcp-audit-toolkit</a></h3>
-  <p>Audits MCP servers the way a client actually talks to them: credential-fingerprint leak scanning, stdio health probes, and the two failure classes that silently break MCP tools on Linux.</p>
-  <p class="meta"><span class="tag">mcp</span><span class="tag">security</span><span class="tag">linux</span>MIT</p>
-</div>
+    <h2 id="steward">Steward, not gatekeeper</h2>
+    <p>DigivasConnect stewards the research, documentation, reproduction, and reference implementation from the Eastern Cape, South Africa. Stewardship needs infrastructure; partners are invited to sustain a public contribution, not buy ownership of it.</p>
+    <ul>
+      <li><strong>Code:</strong> private. Access, adaptation, and integration go through the steward.</li>
+      <li><strong>Use/adaptation intent:</strong> Apache-2.0 stewardship posture for releases that are published; adopters receive clear terms at the point of access.</li>
+      <li><strong>Remuneration:</strong> for stewardship, support, integration, validation, and infrastructure — not for permission to use openly released code.</li>
+      <li><strong>No gatekeeping by prejudice:</strong> the contribution is meant for the ecosystem as a whole.</li>
+    </ul>
 
-<div class="card reveal">
-  <h3><a href="https://github.com/digivasserver-ai/PROXY-JOURNAL">PROXY-JOURNAL</a></h3>
-  <p>Portable development journal for LLM sessions — identity, memory and progress logs that move between models with integrity checks, so a new session never starts from a blank slate.</p>
-  <p class="meta"><span class="tag">agents</span><span class="tag">memory</span><span class="tag">javascript</span>MIT</p>
-</div>
-
-<div class="card reveal">
-  <h3><a href="https://github.com/digivasserver-ai/ci-repro">ci-repro</a></h3>
-  <p>Gradle CI reference: build, artifact, release, dependency-submission and CodeQL workflows with REUSE-compliant license headers — used to reproduce Android builds off-device.</p>
-  <p class="meta"><span class="tag">gradle</span><span class="tag">ci</span><span class="tag">codeql</span>Apache-2.0</p>
-</div>
-
-
-<h2 id="performance" class="reveal">Performance — hardware &#8596; software relay</h2>
-<p class="reveal">Measured on the lab device (SM-S721B, Exynos 2400, Android 17, aarch64 openSUSE Tumbleweed in proot). Numbers are timestamped samples, not constants.</p>
-
-<div class="card reveal">
-  <h3>The relay cost is real <span class="tag">measured</span></h3>
-  <p>The proot layer runs by translating syscalls over ptrace. In a live sample the proot process was the dominant load (~77&ndash;81% CPU, with ~59 points in kernel time) &mdash; the translation path itself is the cost of relaying Linux userspace onto an Android kernel. That makes "performance" here a question of how work moves across the hardware/software boundary, not just raw clock speed.</p>
-  <p class="meta"><span class="tag">proot</span><span class="tag">ptrace</span><span class="tag">aarch64</span>VERIFIED</p>
-</div>
-
-<div class="card reveal">
-  <h3>CPU ceiling moves <span class="tag">timestamped</span></h3>
-  <p>Samsung&#39;s cluster caps were measured at 1.44 GHz, then 1.536 GHz, then 1.632/1.728 GHz within hours, and later absent (scaling_max == cpuinfo_max, governor <code>energy_aware</code>). A recorded cap is a sample, never a fact &mdash; so tooling reports the measurement, not a hard-coded number.</p>
-  <p class="meta"><span class="tag">cpu</span><span class="tag">exynos-2400</span><span class="tag">scheduler</span>VERIFIED</p>
-</div>
-
-<div class="card reveal">
-  <h3>Three memory ledgers, not one <span class="tag">measured</span></h3>
-  <p>Virtual reservation (39-bit VA = 512 GiB per process; a process can reserve hundreds of GiB while committing ~0.04%), zram (12 GiB disk, <code>lzo-rle</code>, ~4.27&times; measured compression, ~4.4 GiB swapped out in one sample), and graphics memory (no dedicated VRAM &mdash; gralloc allocations from system RAM; driver "Global total" is accounting, not capacity). Quoting the biggest number is how memory gets misread.</p>
-  <p class="meta"><span class="tag">memory</span><span class="tag">zram</span><span class="tag">gpu</span>VERIFIED</p>
-</div>
-
-<div class="card reveal">
-  <h3>What this means for the project</h3>
-  <p>Performance work here means reducing relay overhead: fewer process spawns across a signal-36 boundary, atomic writes instead of retries-after-corruption, local reads instead of adb round-trips, and measuring the layer that is actually moving the bytes. The goal is stronger hardware/software relay on real Android hardware, not desktop assumptions.</p>
-  <p class="meta"><span class="tag">android</span><span class="tag">termux</span><span class="tag">tumbleweed</span>direction</p>
-</div>
-<h2 id="community" class="reveal">Community contributions</h2>
-<p>Work contributed back to third-party projects, plus the default community-health files applied across this account's repositories.</p>
-
-<div class="card reveal">
-  <h3>aShellYou — aarch64 proot build + environment patches</h3>
-  <p>Proven build of aShellYou (GPL-3.0 ADB client) on this phone's ARM64 proot: <code>:app:assembleGithubDebug</code> succeeded, 140 MB APK, V2 signed (<code>CN=Android Debug</code>). Package <code>in.hridayan.ashell.debug</code>, v8.0.0-beta01.</p>
-  <p>Five reusable environment patches documented as a transferable runbook (<code>wiki/ASHELLYOU-PROOT-BUILD.md</code>): foojay daemon-toolchain override, gradlew exec bit, scrcpy submodule init, aarch64 aidl shim (AGP 9.5.1 has no aidl override), and JVM heap reduction for 6 GiB devices.</p>
-  <p class="meta"><span class="tag">android</span><span class="tag">proot</span><span class="tag">aarch64</span>GPL-3.0</p>
-  <p class="meta">APK referenced by SHA-256 (<code>8dd305bf…ad42a9</code>), not committed.</p>
-</div>
-
-<div class="card reveal">
-  <h3>Upstream contributions</h3>
-  <p>Evidence-backed patches for the Termux, proot and Android projects this lab depends on — open pull requests and queued drafts. Two gates before anything is sent: it must help the project, and upstream must not already have it. Delivery is fork → branch → push to our fork → pull request, which needs write only on the fork:</p>
-  <ul>
-    <li><code>termux/proot-distro</code> — two in-proot measurement traps (<code>/proc/vmstat</code> is a static fake; <code>/proc/net/*</code> is denied) plus the finding that Samsung's CPU ceiling moves: measured at 1.44, 1.536 and 1.632/1.728 GHz within hours, and later absent. A recorded cap is a timestamped sample, so the patch teaches the measurement rather than shipping a number that expires.</li>
-    <li><code>nohajc/termux-adb#43</code> — proot cannot reach USB at all (<code>/dev/bus/usb</code> denied even as uid 0; <code>termux-usb</code> → <code>Operation not permitted</code>), and a physical handset can appear as <code>emulator-5554</code> — verify with <code>getprop ro.product.device</code>.</li>
-    <li><code>jackpal/gateway</code> — <a href="https://github.com/jackpal/gateway/pull/53">PR #53 (open)</a>; the earlier #52 comment is superseded (#52 closed as fixed by the v1.2.2 netlink fallback): on Android the fallback still cannot discover the default route — the netlink dump carries it tagged <code>RTA_TABLE 1055</code>, the parser reads the tag and then drops the route for not being in <code>main</code>, so IPv4 fails while IPv6 succeeds. Our November &ldquo;sandbox drops netlink replies&rdquo; observation was refuted by re-test and is not part of this claim.</li>
-    <li><code>DUpdateSystem/UpgradeAll</code> — <a href="https://github.com/DUpdateSystem/UpgradeAll/pull/529">PR #529 (open)</a>: ARM build guide for Termux/Linux ARM64; <a href="https://github.com/DUpdateSystem/UpgradeAll/pull/528">#528 (closed unmerged)</a>: signal-36 guard for Gradle builds.</li>
-    <li><code>chrisjohntapp/suse-mcp</code> — <a href="https://github.com/chrisjohntapp/suse-mcp/pull/1">PR #1</a>, <a href="https://github.com/chrisjohntapp/suse-mcp/pull/2">#2</a>, <a href="https://github.com/chrisjohntapp/suse-mcp/pull/3">#3</a> (open): SUSE paths + real RPM macro sources; consolidated tools wired to their real signatures; command detection via <code>shutil.which</code>.</li>
-  </ul>
-  <p>Open: gateway #53, UpgradeAll #529, suse-mcp #1–#3. Merged: memanto #1911. Closed unmerged: microG GmsCore #3747/#3748/#3750, UpgradeAll #528.</p>
-  <p class="meta"><span class="tag">termux</span><span class="tag">android</span><span class="tag">github</span>open PRs + queued drafts</p>
-</div>
-
-<div class="card reveal">
-  <h3>Default community health files</h3>
-  <p><code>.github</code> repository carrying CODE_OF_CONDUCT, CONTRIBUTING, PULL_REQUEST_TEMPLATE, SECURITY and issue/PR templates — applied as defaults across this account's repositories so every project opens with the same health baseline.</p>
-  <p class="meta"><span class="tag">github</span><span class="tag">community</span><span class="tag">health</span></p>
-</div>
-
-<h2 id="writing" class="reveal">Writing</h2>
-
-<div class="card reveal">
-  <h3><a href="intellij-on-proot.html">IntelliJ IDEA on a phone: 4.1 GB of IDE, no root, no desktop</a></h3>
-  <p>JetBrains ships a native <code>linuxARM64</code> build, so the IDE installs. What nearly stopped it was its own bundled runtime failing to load GTK — and six perfectly reasonable explanations that were all wrong.</p>
-  <p class="meta">Android · tooling · 8 min read</p>
-</div>
-
-<div class="card reveal">
-  <h3><a href="signal-36.html">Signal 36: the Android profiler that kills your shell scripts</a></h3>
-  <p>A 15% random failure rate on <code>git</code>, <code>python3</code> and <code>rpm</code> turned out to be <code>traced_perf</code> sending <code>BIONIC_SIGNAL_PROFILER</code>. Measured kill rates, the one-line fix, and what is still unexplained.</p>
-  <p class="meta">Android · debugging · 9 min read</p>
-</div>
-
-<div class="card reveal">
-  <h3><a href="arm64.html">Building Android apps on an ARM64 phone</a></h3>
-  <p>Google's Linux SDK tools are x86-64 only. Here is the aapt2 override, the compileSdk 37 hand-install, and the Gradle traps that cost the most time.</p>
-  <p class="meta">Android · build systems · 6 min read</p>
-</div>
-
-  <div class="card reveal">
-    <h3><a href="ai-memory-layer.html">Self-Maintaining AI Memory Layer</a></h3>
-    <p>An AI that reads its own state, writes observations, evaluates past outputs, and persists to git — running on a Samsung phone in a proot. Not consciousness. But closer than most systems will ever get.</p>
-    <p class="meta">AI · memory · open source · 8 min read</p>
+    <footer>
+      <p>© 2026 Digivasconnect (Pty) Ltd · Eastern Cape, South Africa · <a href="mailto:digivas.server@gmail.com">digivas.server@gmail.com</a></p>
+      <p class="meta">Public front-door summary. Detailed code and lab artifacts are private.</p>
+    </footer>
   </div>
-
-  <div class="card reveal">
-    <h3><a href="lab-time.html">Attention is a fraction: a pulse loop that admits when it wasn't watching</a></h3>
-    <p>Three-state awareness (attended / blind / unobserved), predictions checked on the next beat, and a confidence gate that decides relay or hold. Includes the defect: 91% of a claimed-aware window was time nothing was watching.</p>
-    <p class="meta">AI · measurement · reliability · 7 min read</p>
-  </div>
-
-<h2 id="about" class="reveal">About</h2>
-<p>Digivas Dev Project is the engineering arm of Digivas Connect (Digivasconnect PTY (LTD), South Africa) — an AI systems practice for integration, learning and workshops, and work orchestration across Linux, Windows and Android. Digivas Connect is the lab's brand and design system; its code is developed in the open-source forks listed under Upstream contributions. This site is the lab notebook: claims tagged <strong>VERIFIED</strong>, <strong>RECORDED</strong> or <strong>DEFECT</strong>, and the failures kept because they are the reusable part.</p>
-<p>The posture is a rabbit hole on purpose: a research program with no finish line, because the whole picture is never fully collected. The method comes from a hostile host — a Samsung Galaxy S24 FE (SM-S721B, r12s, Exynos 2400e) running a full openSUSE Tumbleweed userspace in a Termux proot, no root, no VM — a machine that kills short-lived processes and lies about its own kernel, so the discipline (atomic state, supervised services, measured claims) carries to any platform.</p>
-
-<h2 class="reveal">Elsewhere</h2>
-<ul>
-  <li><a href="https://github.com/digivasserver-ai">github.com/digivasserver-ai</a> — code and releases</li>
-  <li><a href="https://x.com/DigiDevTeam">X / Twitter</a></li>
-  <li><a href="mailto:digivas.server@gmail.com">digivas.server@gmail.com</a> — security reports, collaboration</li>
-</ul>
-
-</main>
-<footer class="site">
-  <p>© 2026 Digivasconnect PTY (LTD). Code is MIT or Apache-2.0 unless a repository says otherwise.</p>
-</footer>
-</div>
-<script>
-(function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) { items.forEach(function(el){ el.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { threshold: 0.12 });
-  items.forEach(function(el){ io.observe(el); });
-})();
-</script>
 </body>
 </html>
